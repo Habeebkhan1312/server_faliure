@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Maintenance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 50%;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Predictive Maintenance - Failure Type Prediction</h2>
+        <form method="POST" action="/predict">
+            <label for="tool_wear">Type:</label>
+            <input type="number" id="type" name="type" step="any" required>
+            <label for="air_temp">Air Temperature (K):</label>
+            <input type="number" id="air_temp" name="air_temp" step="any" required>
+
+            <label for="process_temp">Process Temperature (K):</label>
+            <input type="number" id="process_temp" name="process_temp" step="any" required>
+
+            <label for="rotational_speed">Rotational Speed (rpm):</label>
+            <input type="number" id="rotational_speed" name="rotational_speed" step="any" required>
+
+            <label for="torque">Torque (Nm):</label>
+            <input type="number" id="torque" name="torque" step="any" required>
+
+            <label for="tool_wear">Tool Wear (min):</label>
+            <input type="number" id="tool_wear" name="tool_wear" step="any" required>
+            
+
+            <input type="submit" value="Predict Failure Type">
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <p>Predicted Failure Type: <strong>{{ prediction }}</strong></p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
